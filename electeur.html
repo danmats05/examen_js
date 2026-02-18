@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Inscription Électeur</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --primary-color: #1f2937;
+        --primary-hover: #000000;
+        --bg-gradient: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        --glass-bg: rgba(255, 255, 255, 0.9);
+        --text-color: #1f2937;
+        --input-border: #d1d5db;
+        --shadow:
+          0 10px 25px -5px rgba(0, 0, 0, 0.1),
+          0 8px 10px -6px rgba(0, 0, 0, 0.1);
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: "Outfit", sans-serif;
+        background: var(--bg-gradient);
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--text-color);
+        padding: 20px;
+      }
+
+      .container {
+        background: var(--glass-bg);
+        backdrop-filter: blur(10px);
+        padding: 40px;
+        border-radius: 20px;
+        box-shadow: var(--shadow);
+        width: 100%;
+        max-width: 500px;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        animation: fadeIn 0.8s ease-out;
+      }
+
+      h1 {
+        text-align: center;
+        margin-bottom: 30px;
+        font-weight: 700;
+        color: var(--primary-color);
+        font-size: 1.8rem;
+      }
+
+      .form-group {
+        margin-bottom: 20px;
+      }
+
+      label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 500;
+        font-size: 0.9rem;
+        color: #4b5563;
+      }
+
+      input,
+      select {
+        width: 100%;
+        padding: 12px 16px;
+        border: 1px solid var(--input-border);
+        border-radius: 10px;
+        font-size: 1rem;
+        font-family: inherit;
+        transition: all 0.3s ease;
+        outline: none;
+        background: rgba(255, 255, 255, 0.8);
+      }
+
+      input:focus,
+      select:focus {
+        border-color: var(--primary-color);
+        box-shadow: 0 0 0 4px rgba(31, 41, 55, 0.1);
+        background: #fff;
+      }
+
+      .btn-submit {
+        width: 100%;
+        padding: 14px;
+        background-color: var(--primary-color);
+        color: white;
+        border: none;
+        border-radius: 10px;
+        font-size: 1rem;
+        font-family: inherit;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        margin-top: 10px;
+      }
+
+      .btn-submit:hover:not(:disabled) {
+        background-color: var(--primary-hover);
+      }
+
+      .btn-submit:active:not(:disabled) {
+        transform: translateY(0);
+      }
+
+      .btn-submit:disabled {
+        background-color: #9ca3af;
+        cursor: not-allowed;
+        opacity: 0.7;
+        box-shadow: none;
+      }
+
+      .result {
+        margin-top: 30px;
+        padding: 20px;
+        background: rgba(79, 70, 229, 0.05);
+        border-left: 4px solid var(--primary-color);
+        border-radius: 8px;
+        font-size: 1rem;
+        line-height: 1.6;
+        display: none;
+        animation: slideUp 0.5s ease-out;
+      }
+
+      .result b {
+        color: var(--primary-color);
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes slideUp {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @media (max-width: 480px) {
+        .container {
+          padding: 25px;
+        }
+        h1 {
+          font-size: 1.5rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>Recensement Électeur</h1>
+
+      <form id="electorForm">
+        <div class="form-group">
+          <label for="nom">Nom</label>
+          <input
+            type="text"
+            id="nom"
+            name="nom"
+            placeholder="Votre nom"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="prenom">Prénom(s)</label>
+          <input
+            type="text"
+            id="prenom"
+            name="prenom"
+            placeholder="Votre prénom"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="age">Âge</label>
+          <input
+            type="number"
+            id="age"
+            name="age"
+            placeholder="Votre âge"
+            min="18"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="tel">Téléphone</label>
+          <input
+            type="tel"
+            id="tel"
+            name="tel"
+            placeholder="Ex: 77 123 45 67"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="region">Région</label>
+          <select id="region" name="region" required>
+            <option value="" disabled selected>Sélectionnez une région</option>
+            <option value="Dakar">Dakar</option>
+            <option value="Thies">Thies</option>
+            <option value="Kaolack">Kaolack</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="departement">Département</label>
+          <select id="departement" name="departement" required disabled>
+            <option value="" disabled selected>
+              Sélectionnez d'abord une région
+            </option>
+          </select>
+        </div>
+
+        <button type="button" id="btnSubmit" class="btn-submit" disabled>
+          Afficher les informations
+        </button>
+      </form>
+
+      <div id="result" class="result"></div>
+    </div>
+
+    <script>
+      const form = document.getElementById("electorForm");
+      const regionSelect = document.getElementById("region");
+      const deptSelect = document.getElementById("departement");
+      const btnSubmit = document.getElementById("btnSubmit");
+      const resultSection = document.getElementById("result");
+
+      const data = {
+        Dakar: ["Guediawaye", "Dakar", "Pikine", "Rufisque"],
+        Thies: ["Mbour", "Tivaoune", "Thies"],
+        Kaolack: ["Nioro du rip", "Kaolack", "Guinguineo"],
+      };
+
+      regionSelect.addEventListener("change", function () {
+        const selectedRegion = this.value;
+        deptSelect.innerHTML =
+          '<option value="" disabled selected>Sélectionnez un département</option>';
+
+        if (data[selectedRegion]) {
+          data[selectedRegion].forEach((dept) => {
+            const option = document.createElement("option");
+            option.value = dept;
+            option.textContent = dept;
+            deptSelect.appendChild(option);
+          });
+          deptSelect.disabled = false;
+        } else {
+          deptSelect.disabled = true;
+        }
+        checkFormValidity();
+      });
+
+      function checkFormValidity() {
+        const inputs = form.querySelectorAll(
+          "input[required], select[required]",
+        );
+        let allFilled = true;
+
+        inputs.forEach((input) => {
+          if (!input.value.trim()) {
+            allFilled = false;
+          }
+        });
+
+        btnSubmit.disabled = !allFilled;
+      }
+
+      form.querySelectorAll("input, select").forEach((element) => {
+        element.addEventListener("input", checkFormValidity);
+      });
+
+      btnSubmit.addEventListener("click", function () {
+        const nom = document.getElementById("nom").value;
+        const prenom = document.getElementById("prenom").value;
+        const age = document.getElementById("age").value;
+        const tel = document.getElementById("tel").value;
+        const region = document.getElementById("region").value;
+        const departement = document.getElementById("departement").value;
+
+        const html = `
+                <p><b>Résumé des informations :</b></p>
+                <p><b>Identité :</b> ${prenom} ${nom}</p>
+                <p><b>Âge :</b> ${age} ans</p>
+                <p><b>Téléphone :</b> ${tel}</p>
+                <p><b>Localisation :</b> ${departement}, Région de ${region}</p>
+            `;
+
+        resultSection.innerHTML = html;
+        resultSection.style.display = "block";
+
+        resultSection.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="fr" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Test Application - Fonctions Mathématiques</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --primary-color: #1f2937;
+        --primary-hover: #000000;
+        --bg-gradient: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        --glass-bg: rgba(255, 255, 255, 0.9);
+        --text-color: #1f2937;
+        --input-border: #d1d5db;
+        --shadow:
+          0 10px 25px -5px rgba(0, 0, 0, 0.1),
+          0 8px 10px -6px rgba(0, 0, 0, 0.1);
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: "Outfit", sans-serif;
+        background: var(--bg-gradient);
+        min-height: 100vh;
+        color: var(--text-color);
+        padding: 40px 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .container {
+        width: 100%;
+        max-width: 900px;
+        animation: fadeIn 0.8s ease-out;
+      }
+
+      header {
+        text-align: center;
+        margin-bottom: 40px;
+      }
+
+      h1 {
+        margin-bottom: 10px;
+        font-weight: 700;
+        color: var(--primary-color);
+        font-size: 2.2rem;
+      }
+
+      .subtitle {
+        color: #4b5563;
+        font-size: 1.1rem;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+        gap: 25px;
+      }
+
+      .card {
+        background: var(--glass-bg);
+        backdrop-filter: blur(10px);
+        padding: 30px;
+        border-radius: 20px;
+        box-shadow: var(--shadow);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        display: flex;
+        flex-direction: column;
+      }
+
+      h2 {
+        margin-bottom: 15px;
+        font-weight: 600;
+        color: var(--primary-color);
+        font-size: 1.3rem;
+      }
+
+      p {
+        margin-bottom: 15px;
+        font-size: 0.9rem;
+        color: #4b5563;
+        line-height: 1.5;
+      }
+
+      .input-group {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 15px;
+      }
+
+      input {
+        flex: 1;
+        padding: 12px 16px;
+        border: 1px solid var(--input-border);
+        border-radius: 10px;
+        font-size: 1rem;
+        font-family: inherit;
+        transition: all 0.3s ease;
+        outline: none;
+        background: rgba(255, 255, 255, 0.8);
+      }
+
+      input:focus {
+        border-color: var(--primary-color);
+        box-shadow: 0 0 0 4px rgba(31, 41, 55, 0.1);
+        background: #fff;
+      }
+
+      button {
+        padding: 12px 20px;
+        background-color: var(--primary-color);
+        color: white;
+        border: none;
+        border-radius: 10px;
+        font-size: 1rem;
+        font-family: inherit;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      button:hover {
+        background-color: var(--primary-hover);
+      }
+
+      button:active {
+        transform: translateY(0);
+      }
+
+      .result-box {
+        margin-top: auto;
+        padding: 15px;
+        background: rgba(79, 70, 229, 0.05);
+        border-left: 4px solid var(--primary-color);
+        border-radius: 8px;
+        font-size: 0.95rem;
+        line-height: 1.6;
+        min-height: 50px;
+        max-height: 200px;
+        overflow-y: auto;
+        word-break: break-all;
+      }
+
+      .error {
+        background: rgba(239, 68, 68, 0.05);
+        border-left-color: #ef4444;
+        color: #b91c1c;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @media (max-width: 500px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+        .container {
+          padding: 10px;
+        }
+        h1 {
+          font-size: 1.8rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1></h1>
+        <p class="subtitle">Interface de test pour les fonctions de app.js</p>
+      </header>
+
+      <div class="grid">
+        <div class="card">
+          <h2>Factorielles Impairs (1-20)</h2>
+          <p>
+            Calcule le factoriel de tous les nombres entiers impairs entre 1 et
+            20.
+          </p>
+          <button onclick="runFactorielle()" style="margin-bottom: 15px">
+            Calculer tout
+          </button>
+          <div id="resFactorielle" class="result-box">En attente...</div>
+        </div>
+
+        <div class="card">
+          <h2>Nombres Premiers (1-1000)</h2>
+          <p>
+            Renvoie le nombre (quantité) de nombres premiers compris entre 1 et
+            1000.
+          </p>
+          <button onclick="runMaxPremiers()" style="margin-bottom: 15px">
+            Lancer le comptage
+          </button>
+          <div id="resMaxPremiers" class="result-box">En attente...</div>
+        </div>
+
+        <div class="card">
+          <h2>Test de Parité</h2>
+          <p>Vérifie si un nombre entier naturel est impair.</p>
+          <div class="input-group">
+            <input
+              type="number"
+              id="inputImpair"
+              placeholder="Entrez un entier naturel"
+              min="0"
+            />
+            <button onclick="runEstImpair()">Tester</button>
+          </div>
+          <div id="resImpair" class="result-box">En attente...</div>
+        </div>
+
+        <div class="card">
+          <h2>Somme des Premiers (1-10000)</h2>
+          <p>
+            Calcule la somme de tous les nombres premiers jusqu'à 10 000 en
+            utilisant la fonction estPremier.
+          </p>
+          <button onclick="runTotalPremier()" style="margin-bottom: 15px">
+            Calculer la somme
+          </button>
+          <div id="resTotalPremier" class="result-box">En attente...</div>
+        </div>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+      const logic = window.appLogic;
+
+      function runFactorielle() {
+        const res = logic.factorielleImpairs();
+        let output = "<b>Résultats :</b><br>";
+        for (let num in res) {
+          output += `${num} = ${res[num].toLocaleString()}<br>`;
+        }
+        document.getElementById("resFactorielle").innerHTML = output;
+      }
+
+      function runMaxPremiers() {
+        const count = logic.maxPremiers();
+        document.getElementById("resMaxPremiers").innerHTML =
+          `Il y a <b>${count}</b> nombres premiers entre 1 et 1000.`;
+      }
+
+      function runEstImpair() {
+        const input = document.getElementById("inputImpair").value;
+        const resDiv = document.getElementById("resImpair");
+
+        const n = parseFloat(input);
+        if (isNaN(n) || n < 0 || !Number.isInteger(n)) {
+          resDiv.innerHTML =
+            "<b>Erreur :</b> Veuillez saisir un entier naturel.";
+          resDiv.classList.add("error");
+          return;
+        }
+
+        resDiv.classList.remove("error");
+        const result = logic.estImpair(n);
+        resDiv.innerHTML = `Le nombre ${n} est impair ? <b>${result ? "OUI (true)" : "NON (false)"}</b>`;
+      }
+
+      function runTotalPremier() {
+        const somme = logic.totalPremier();
+        document.getElementById("resTotalPremier").innerHTML =
+          `Somme : <b>${somme.toLocaleString()}</b>`;
+      }
+    </script>
+  </body>
+</html>
